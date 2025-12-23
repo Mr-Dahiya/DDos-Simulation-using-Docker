@@ -1,0 +1,1 @@
+Utilized Docker-based containerization to simulate various types of DDoS attacks. Captured and analyzed network traffic using Wireshark and Tshark to identify malicious patterns. Processed traffic data into structured flow-based features and applied machine learning models to accurately predict and classify attack traffic.
